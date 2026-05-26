@@ -1,0 +1,1 @@
+export { LegalIntakeForm } from "./LegalIntakeForm";

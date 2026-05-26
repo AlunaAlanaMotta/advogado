@@ -1,0 +1,133 @@
+.progress {
+  position: relative;
+  width: 100%;
+  padding-bottom: 8px;
+}
+
+.track {
+  position: absolute;
+  top: 21px;
+  left: 23px;
+  right: 23px;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(231, 222, 203, 0.18);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a98f5d, #efe4c8);
+  box-shadow: 0 0 18px rgba(239, 228, 200, 0.28);
+  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  color: rgba(244, 239, 229, 0.52);
+  text-align: center;
+  transition:
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.step[data-active],
+.step[data-complete] {
+  color: #f4efe5;
+}
+
+.step[data-active] {
+  transform: translateY(-1px);
+}
+
+.marker {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(231, 222, 203, 0.28);
+  border-radius: 999px;
+  background: #11100f;
+  color: inherit;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition:
+    border-color 220ms ease,
+    background 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.step[data-complete] .marker,
+.step[data-active] .marker {
+  border-color: rgba(239, 228, 200, 0.78);
+  background: #1d1a17;
+  box-shadow: 0 0 0 4px rgba(169, 143, 93, 0.1);
+}
+
+.step[data-complete] .marker {
+  color: #d7bd83;
+}
+
+.step[data-active] .marker {
+  color: #f4efe5;
+}
+
+.label {
+  max-width: 12rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (max-width: 640px) {
+  .progress {
+    padding-bottom: 2px;
+  }
+
+  .track {
+    top: 17px;
+    left: 17px;
+    right: 17px;
+    height: 1px;
+  }
+
+  .steps {
+    gap: 8px;
+  }
+
+  .step {
+    gap: 10px;
+  }
+
+  .marker {
+    width: 34px;
+    height: 34px;
+    font-size: 0.72rem;
+  }
+
+  .label {
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 380px) {
+  .label {
+    font-size: 0.7rem;
+  }
+}
